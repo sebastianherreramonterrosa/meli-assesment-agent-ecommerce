@@ -1,0 +1,95 @@
+flowchart TB
+    subgraph INPUT["Entrada"]
+        USER(("Usuario"))
+        MSG["Mensaje"]
+    end
+
+    subgraph ROUTER["Router Agent"]
+        CLASSIFY["Clasificador\nde Intención"]
+        EXTRACT["Extractor\nde Entidades"]
+    end
+
+    subgraph AGENTS["Agentes Especializados"]
+        direction TB
+        SEARCH["Agente\nBúsqueda"]
+        COMPARE["Agente\nComparación"]
+        ORDER["Agente\nPedidos"]
+        SUPPORT["Agente\nSoporte"]
+        RECOMMEND["Agente\nRecomendación"]
+    end
+
+    subgraph TOOLS["Herramientas"]
+        direction TB
+        T_SEARCH["buscar_productos()"]
+        T_DETAIL["obtener_detalle()"]
+        T_COMPARE["comparar_productos()"]
+        T_ORDER["consultar_pedido()"]
+        T_TRACK["tracking_pedido()"]
+        T_FAQ["buscar_faq()"]
+        T_USER["obtener_perfil()"]
+        T_RECOM["generar_recomendacion()"]
+    end
+
+    subgraph DATA["Fuentes de Datos"]
+        direction TB
+        DB_PROD[("Productos")]
+        DB_ORDER[("Pedidos")]
+        DB_USER[("Usuarios")]
+        DB_FAQ[("FAQ/Soporte")]
+    end
+
+    subgraph STATE["Estado"]
+        CONTEXT["Contexto\nConversacional"]
+        HISTORY["Historial\nde Mensajes"]
+    end
+
+    subgraph OUTPUT["Salida"]
+        RESPONSE["Respuesta"]
+        RESULT(("Usuario"))
+    end
+
+    %% Flujo principal
+    USER --> MSG
+    MSG --> CLASSIFY
+    CLASSIFY --> EXTRACT
+    
+    %% Routing condicional
+    EXTRACT -->|"busqueda"| SEARCH
+    EXTRACT -->|"comparacion"| COMPARE
+    EXTRACT -->|"pedido"| ORDER
+    EXTRACT -->|"soporte"| SUPPORT
+    EXTRACT -->|"recomendacion"| RECOMMEND
+
+    %% Conexiones con Tools
+    SEARCH --> T_SEARCH
+    SEARCH --> T_DETAIL
+    COMPARE --> T_COMPARE
+    COMPARE --> T_DETAIL
+    ORDER --> T_ORDER
+    ORDER --> T_TRACK
+    SUPPORT --> T_FAQ
+    RECOMMEND --> T_USER
+    RECOMMEND --> T_RECOM
+
+    %% Conexiones Tools -> Data
+    T_SEARCH --> DB_PROD
+    T_DETAIL --> DB_PROD
+    T_COMPARE --> DB_PROD
+    T_ORDER --> DB_ORDER
+    T_TRACK --> DB_ORDER
+    T_FAQ --> DB_FAQ
+    T_USER --> DB_USER
+    T_RECOM --> DB_PROD
+    T_RECOM --> DB_USER
+
+    %% Estado
+    CLASSIFY -.-> STATE
+    STATE -.-> AGENTS
+
+    %% Salida
+    SEARCH --> RESPONSE
+    COMPARE --> RESPONSE
+    ORDER --> RESPONSE
+    SUPPORT --> RESPONSE
+    RECOMMEND --> RESPONSE
+    RESPONSE --> RESULT

@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    participant U as 👤 Usuario
+    participant R as 🔀 Router
+    participant C as 🏷️ Clasificador
+    participant A as 🤖 Agente Especializado
+    participant T as 🔧 Tools
+    participant D as 💾 Base de Datos
+    participant S as 📋 State Manager
+
+    U->>R: Envía mensaje
+    R->>S: Obtiene contexto previo
+    S-->>R: Historial de conversación
+    
+    R->>C: Analiza intención
+    C->>C: Extrae entidades
+    C-->>R: {intención, entidades}
+    
+    alt Búsqueda de Productos
+        R->>A: Agente Búsqueda
+        A->>T: buscar_productos(filtros)
+        T->>D: Query productos
+        D-->>T: Lista productos
+        T-->>A: Resultados
+    else Comparación
+        R->>A: Agente Comparación
+        A->>T: comparar_productos(ids)
+        T->>D: Query productos
+        D-->>T: Detalles productos
+        T-->>A: Tabla comparativa
+    else Consulta Pedido
+        R->>A: Agente Pedidos
+        A->>T: consultar_pedido(id)
+        T->>D: Query pedidos
+        D-->>T: Estado pedido
+        T-->>A: Info tracking
+    else Soporte Técnico
+        R->>A: Agente Soporte
+        A->>T: buscar_faq(tema)
+        T->>D: Query FAQ
+        D-->>T: Respuestas FAQ
+        T-->>A: Solución
+    else Recomendación
+        R->>A: Agente Recomendación
+        A->>T: obtener_perfil(user_id)
+        T->>D: Query usuario
+        D-->>T: Preferencias
+        A->>T: generar_recomendacion(perfil)
+        T->>D: Query productos
+        D-->>T: Productos recomendados
+        T-->>A: Recomendaciones
+    end
+    
+    A->>A: Genera respuesta con LLM
+    A->>S: Actualiza estado
+    A-->>R: Respuesta formateada
+    R-->>U: Muestra respuesta
