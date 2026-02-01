@@ -33,7 +33,7 @@ dotenv.load_dotenv()
 # Inicializar el modelo
 def get_llm(temperature: float = 0.1):
     """Obtiene una instancia del modelo LLM configurado."""
-    return ChatAnthropic(model="claude-sonnet-4-20250514", temperature=temperature, max_tokens=4096)
+    return ChatAnthropic(model="claude-opus-4-5", temperature=temperature, max_tokens=4096)
 
 
 # Estado del agente usando TypedDict

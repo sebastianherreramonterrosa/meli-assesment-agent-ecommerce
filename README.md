@@ -32,30 +32,30 @@ El sistema utiliza un patrón de **Router con Agentes Especializados** coordinad
 ```
 meli-assesment-agent-ecommerce/
 ├── dev/
-│   ├── app/                        # Aplicación web
-│   │   ├── data/                   # Bases de datos simuladas
+│   ├── app/                            # Aplicación web
+│   │   ├── data/                       # Bases de datos simuladas
 │   │   │   ├── orders.py
 │   │   │   ├── products.py
 │   │   │   ├── support.py
 │   │   │   └── users.py
-│   │   ├── front/                  # Interfaz Streamlit
+│   │   ├── front/                      # Interfaz Streamlit
 │   │   │   ├── .streamlit/
 │   │   │   ├── assets/
 │   │   │   └── app.py
-│   │   ├── agent_ecommerce.py      # Lógica del agente
-│   │   ├── api.py                  # API FastAPI
-│   │   ├── prompts.py              # Prompts del sistema
-│   │   ├── tools.py                # Herramientas del agente
+│   │   ├── agent_ecommerce.py          # Lógica del agente
+│   │   ├── api.py                      # API FastAPI
+│   │   ├── prompts.py                  # Prompts del sistema
+│   │   ├── tools.py                    # Herramientas del agente
 │   │   └── test_api.ipynb
-│   ├── notebook_solution/          # 📓 Solución del caso técnico
+│   ├── notebook_solution/              # 📓 Solución del caso técnico
 │   │   ├── data/
-│   │   ├── agent_ecommerce.ipynb   # Notebook principal
-│   │   ├── test_agent_ecommerce.ipynb
+│   │   ├── agent_ecommerce.ipynb       # Notebook principal
+│   │   ├── test_agent_ecommerce.ipynb  # Test del agente
 │   │   ├── prompts.py
 │   │   └── tools.py
-│   └── .env                        # Variables de entorno
+│   └── .env                            # Variables de entorno
 ├── docs/
-│   ├── diagrams/                   # Diagramas de arquitectura
+│   ├── diagrams/                       # Diagramas de arquitectura
 │   │   ├── flow_diagram.mmd
 │   │   ├── flow_diagram.svg
 │   │   ├── sequence_diagram.mmd
